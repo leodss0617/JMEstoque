@@ -1,11 +1,5 @@
 package com.example
 
-import android.Manifest
-import android.content.Context
-import android.content.pm.PackageManager
-import android.os.Build
-import android.provider.Settings
-import org.json.JSONArray
 
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
@@ -39,6 +33,30 @@ class MainActivity : ComponentActivity() {
 
     private lateinit var webView: WebView
     private var filePathCallback: ValueCallback<Array<Uri>>? = null
+    private var pendingWidgetProduct: String? = null
+    private var webViewReady = false
+
+    private fun handleWidgetIntent(intent: Intent?) {
+        if (intent?.action != JMEstoqueWidgetProvider.ACTION_OPEN_LANCAMENTO) return
+        val product = intent.getStringExtra(JMEstoqueWidgetProvider.EXTRA_PRODUCT)
+        if (product !in setOf(JMEstoqueWidgetProvider.PRODUCT_GAS, JMEstoqueWidgetProvider.PRODUCT_AGUA, JMEstoqueWidgetProvider.PRODUCT_FARMACIA, JMEstoqueWidgetProvider.PRODUCT_ALL)) return
+        pendingWidgetProduct = product
+        dispatchWidgetProductIfReady()
+    }
+
+    private fun dispatchWidgetProductIfReady() {
+        val product = pendingWidgetProduct ?: return
+        if (!webViewReady || !::webView.isInitialized) return
+        pendingWidgetProduct = null
+        val safe = org.json.JSONObject.quote(product)
+        webView.evaluateJavascript("window.dispatchEvent(new CustomEvent('jm:widget-launch',{detail:{product:" + safe + "}}));", null)
+    }
+
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleWidgetIntent(intent)
+    }
 
     private val fileChooserLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -58,20 +76,7 @@ class MainActivity : ComponentActivity() {
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        WhatsAppNotificationService.onCaptured = { runOnUiThread {
-            if (::webView.isInitialized) webView.evaluateJavascript("window.dispatchEvent(new Event('jm:notifications'));", null)
-        } }
-        WindowCompat.setDecorFitsSystemWindows(window, true)
-
-        // Clean up any improperly nested Code Cache inside HTTP Cache
-        try {
-            val nestedCodeCache = File(cacheDir, "WebView/Default/HTTP Cache/Code Cache")
-            if (nestedCodeCache.exists()) {
-                nestedCodeCache.deleteRecursively()
-            }
-        } catch (e: Exception) {
-            Log.w("MainActivity", "Cache cleanup: ${e.message}")
-        }
+        handleWidgetIntent(intent)
 
         webView = WebView(this)
         webView.setLayerType(View.LAYER_TYPE_HARDWARE, null)
@@ -129,20 +134,14 @@ class MainActivity : ComponentActivity() {
         webView.addJavascriptInterface(WebAppInterface(), "AndroidBridge")
 
         webView.webViewClient = object : WebViewClient() {
+            override fun onPageFinished(view: WebView?, url: String?) {
+                super.onPageFinished(view, url)
+                webViewReady = true
+                dispatchWidgetProductIfReady()
+            }
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
                 val uri = request?.url ?: return false
                 val scheme = uri.scheme ?: return false
-
-                if (scheme == "whatsapp" || uri.host?.contains("wa.me") == true || uri.host?.contains("api.whatsapp.com") == true) {
-                    try {
-                        val intent = Intent(Intent.ACTION_VIEW, uri)
-                        startActivity(intent)
-                        return true
-                    } catch (e: ActivityNotFoundException) {
-                        Toast.makeText(this@MainActivity, "WhatsApp não instalado", Toast.LENGTH_SHORT).show()
-                        return true
-                    }
-                }
 
                 if (scheme == "tel" || scheme == "mailto") {
                     try {
@@ -238,7 +237,7 @@ class MainActivity : ComponentActivity() {
                         clipData = android.content.ClipData.newRawUri("Relatório", uri)
                         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                     }
-                    startActivity(Intent.createChooser(intent, "Enviar via WhatsApp / Compartilhar"))
+                    startActivity(Intent.createChooser(intent, "Compartilhar"))
                 } catch (e: Exception) {
                     Toast.makeText(this@MainActivity, "Erro ao compartilhar: " + e.localizedMessage, Toast.LENGTH_LONG).show()
                 }
@@ -373,75 +372,6 @@ class MainActivity : ComponentActivity() {
 
 
 
-
-        // JM_V93_BRIDGE_START
-        @JavascriptInterface
-        fun saveWhatsAppMonitorTitle(title: String) {
-            getSharedPreferences("jm_whatsapp_monitor", MODE_PRIVATE)
-                .edit().putString("authorized_title", title.trim()).apply()
-        }
-
-        @JavascriptInterface
-        fun getWhatsAppMonitorTitle(): String {
-            return getSharedPreferences("jm_whatsapp_monitor", MODE_PRIVATE)
-                .getString("authorized_title", "Farmácia JM") ?: "Farmácia JM"
-        }
-
-        @JavascriptInterface
-        fun isWhatsAppMonitorEnabled(): Boolean {
-            val flat = Settings.Secure.getString(contentResolver, "enabled_notification_listeners") ?: return false
-            val component = android.content.ComponentName(this@MainActivity, WhatsAppNotificationService::class.java)
-            return flat.split(':').any { android.content.ComponentName.unflattenFromString(it) == component }
-        }
-
-        @JavascriptInterface
-        fun openWhatsAppMonitorSettings() {
-            runOnUiThread {
-                startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
-            }
-        }
-        @JavascriptInterface
-        fun monitorSnapshot(): String = synchronized(WhatsAppNotificationService.lock) {
-            val p = getSharedPreferences(WhatsAppNotificationService.PREFS, MODE_PRIVATE)
-            val d = org.json.JSONObject()
-            for (k in listOf("lastConnection", "lastDisconnection", "lastNotification", "processingMs")) d.put(k, p.getLong(k, 0))
-            for (k in listOf("lastError", "lastConversation", "day")) d.put(k, p.getString(k, ""))
-            val today = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.ROOT).format(java.util.Date())
-            for (k in listOf("captured", "duplicates")) d.put(k, if (p.getString("day", "") == today) p.getInt(k, 0) else 0)
-            d.put("day", today)
-            d.put("connected", WhatsAppNotificationService.connected).put("access", isWhatsAppMonitorEnabled())
-                .put("enabled", p.getBoolean("enabled", true)).put("business", p.getBoolean("business", false))
-                .put("title", getWhatsAppMonitorTitle()).put("events", JSONArray(p.getString("inbox", "[]"))).toString()
-        }
-        @JavascriptInterface
-        fun monitorAck(ids: String) = synchronized(WhatsAppNotificationService.lock) {
-            val ack = JSONArray(ids); val set = HashSet<String>()
-            for (i in 0 until ack.length()) set.add(ack.getString(i))
-            val p = getSharedPreferences(WhatsAppNotificationService.PREFS, MODE_PRIVATE)
-            val old = JSONArray(p.getString("inbox", "[]")); val keep = JSONArray()
-            for (i in 0 until old.length()) if (!set.contains(old.getJSONObject(i).getString("id"))) keep.put(old.get(i))
-            p.edit().putString("inbox", keep.toString()).commit()
-            Unit
-        }
-        @JavascriptInterface
-        fun monitorConfigure(enabled: Boolean, business: Boolean, title: String) {
-            getSharedPreferences(WhatsAppNotificationService.PREFS, MODE_PRIVATE).edit()
-                .putBoolean("enabled", enabled).putBoolean("business", business).putString("authorized_title", title.trim()).apply()
-        }
-        @JavascriptInterface
-        fun deliveryAlert(count: Int) {
-            val manager = getSystemService(android.app.NotificationManager::class.java)
-            if (count <= 0) { manager.cancel(945); return }
-            if (Build.VERSION.SDK_INT >= 26) manager.createNotificationChannel(android.app.NotificationChannel("deliveries", "Entregas pendentes", android.app.NotificationManager.IMPORTANCE_DEFAULT))
-            val intent = android.app.PendingIntent.getActivity(this@MainActivity, 945, Intent(this@MainActivity, MainActivity::class.java), android.app.PendingIntent.FLAG_UPDATE_CURRENT or android.app.PendingIntent.FLAG_IMMUTABLE)
-            val notification = androidx.core.app.NotificationCompat.Builder(this@MainActivity, "deliveries")
-                .setSmallIcon(android.R.drawable.ic_dialog_info).setContentTitle("Entregas aguardando confirmação")
-                .setContentText("$count pedido(s) pronto(s) / saindo").setGroup("jm-deliveries").setGroupSummary(true)
-                .setOngoing(true).setOnlyAlertOnce(true).setContentIntent(intent).build()
-            try { manager.notify(945, notification) } catch (_: SecurityException) { }
-        }
-        // JM_V93_BRIDGE_END
-
         @JavascriptInterface
         fun showToast(message: String) {
             runOnUiThread {
@@ -451,7 +381,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onDestroy() {
-        WhatsAppNotificationService.onCaptured = null
+        webViewReady = false
         webView.destroy()
         super.onDestroy()
     }

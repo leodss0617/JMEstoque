@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="12dp" android:background="@drawable/widget_background">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="JM Estoque" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Lançamento rápido" android:textColor="#FFE4E6" android:textSize="11sp" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="8dp" android:orientation="horizontal">
+        <Button android:id="@+id/widget_gas" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:contentDescription="Abrir lançamento de gás" android:text="GÁS" />
+        <Button android:id="@+id/widget_agua" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="6dp" android:contentDescription="Abrir lançamento de água" android:text="ÁGUA" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="6dp" android:orientation="horizontal">
+        <Button android:id="@+id/widget_farmacia" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:contentDescription="Abrir lançamento de farmácia" android:text="FARMÁCIA" />
+        <Button android:id="@+id/widget_lancar" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="6dp" android:contentDescription="Abrir lançamento" android:text="LANÇAR" />
+    </LinearLayout>
+</LinearLayout>

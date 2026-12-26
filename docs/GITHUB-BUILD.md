@@ -60,11 +60,4 @@ Adicione um passo com `if: always()` para remover a chave temporária. Nunca fa�
 
 ## Verificação no aparelho
 
-1. Gere geral, depois Todos os pendentes; envie pelo WhatsApp e confira todos os nomes e a imagem contra a prévia.
-2. Gere Maria Júlia; confira apenas seu histórico, sem horário.
-3. Gere outro cliente; confira se a imagem e o arquivo mudaram.
-4. Volte ao geral e compartilhe.
-5. Repita escolhendo outro aplicativo no compartilhador Android.
-6. Confira filtros/opções, ausência de duplicações e saldos da versão anterior.
-
-Os testes automatizados de JavaScript verificam a escolha do artefato e os bytes enviados à ponte, mas não substituem o recebimento real pelo WhatsApp e por outro aplicativo.
+Instale o APK e confira as telas, os compartilhamentos genéricos, o widget JM Estoque e os atalhos no launcher. Os testes automatizados não substituem a validação física.

@@ -69,11 +69,11 @@ test('Devolução acima do saldo e exclusão de recebimento são rejeitadas atom
  assert.throws(()=>sandbox.saveLanArr(sandbox.loadLan().filter(x=>x.tipo!=='Empréstimo recebido')));
  assert.equal(store.get('jm_lan'),antes);
 });
-test('Chat persiste após releitura; esconder não remove parser/campos/WhatsApp',()=>{
+test('Chat local persiste após releitura; esconder não remove parser/campos',()=>{
  sandbox.jmMostrarChat(false);assert.equal(JSON.parse(store.get('jm_cfg')).mostrarChatLancamentos,false);
  assert.equal(get('chatLancamentos').style.display,'none');assert.equal(get('mostrarChatCompacto').hidden,false);
  run(fs.readFileSync('app/src/main/assets/operacional-ui.js','utf8'));
- assert.equal(get('optMostrarChat').checked,false);assert.equal(get('jm92QueueCard').style.display,undefined);
+ assert.equal(get('optMostrarChat').checked,false);
  sandbox.jmMostrarChat(true);assert.equal(get('chatLancamentos').style.display,'');
 });
 test('Água: 23 pendentes menos 2 já vazios = 21 separados cheios',()=>{

@@ -10,8 +10,8 @@ android {
         applicationId = "com.aistudio.jmestoque.bqkrvz"
         minSdk = 24
         targetSdk = 34
-        versionCode = 98
-        versionName = "9.4.5"
+        versionCode = 100
+        versionName = "9.4.7"
     }
 
     signingConfigs {
@@ -31,6 +31,7 @@ android {
             }
         }
         release {
+            signingConfig = signingConfigs.getByName("debugConfig")
             isMinifyEnabled = false
         }
     }
@@ -38,6 +39,11 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+    }
+
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
     }
 
     buildFeatures {

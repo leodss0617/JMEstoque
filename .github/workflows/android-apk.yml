@@ -14,6 +14,28 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Read app version
+        id: version
+        shell: bash
+        run: |
+          VERSION="$(sed -n 's/^[[:space:]]*versionName = "\([^"]*\)".*/\1/p' app/build.gradle.kts | sed -n '1p')"
+          CODE="$(sed -n 's/^[[:space:]]*versionCode = \([0-9]*\).*/\1/p' app/build.gradle.kts | sed -n '1p')"
+          [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+)+$ && "$CODE" =~ ^[0-9]+$ ]]
+          echo "name=JM-Estoque-v$VERSION" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run application contract tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          for test_file in tests/*.cjs; do node "$test_file"; done
+
       - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
@@ -70,7 +92,7 @@ jobs:
           echo "Usando: $APKSIGNER"
 
           INPUT="app/build/outputs/apk/debug/app-debug.apk"
-          OUTPUT="app/build/outputs/apk/debug/JM-Estoque-v9.4.5.apk"
+          OUTPUT="app/build/outputs/apk/debug/${{ steps.version.outputs.name }}.apk"
 
           "$APKSIGNER" sign \
             --ks "$HOME/.android/debug.keystore" \
@@ -93,7 +115,7 @@ jobs:
             | sort -V \
             | tail -n 1)"
 
-          APK="app/build/outputs/apk/debug/JM-Estoque-v9.4.5.apk"
+          APK="app/build/outputs/apk/debug/${{ steps.version.outputs.name }}.apk"
 
           CERT="$("$APKSIGNER" verify --print-certs "$APK" \
             | sed -n 's/.*SHA-256 digest: //p' \
@@ -113,10 +135,22 @@ jobs:
 
           echo "OK: assinatura correta confirmada."
 
+      - name: Verify package and version
+        shell: bash
+        run: |
+          AAPT="$(find "$ANDROID_SDK_ROOT/build-tools" -type f -name aapt | sort -V | tail -n 1)"
+          APK="app/build/outputs/apk/debug/${{ steps.version.outputs.name }}.apk"
+          BADGING="$("$AAPT" dump badging "$APK" | sed -n '1p')"
+          echo "$BADGING"
+          grep -F "name='com.aistudio.jmestoque.bqkrvz'" <<< "$BADGING"
+          grep -F "versionCode='${{ steps.version.outputs.code }}'" <<< "$BADGING"
+          grep -F "versionName='${{ steps.version.outputs.version }}'" <<< "$BADGING"
+          sha256sum "$APK"
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: JM-Estoque-v9.4.5
-          path: app/build/outputs/apk/debug/JM-Estoque-v9.4.5.apk
+          name: ${{ steps.version.outputs.name }}
+          path: app/build/outputs/apk/debug/${{ steps.version.outputs.name }}.apk
           if-no-files-found: error
           retention-days: 30

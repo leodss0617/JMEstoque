@@ -1,0 +1,10 @@
+const fs = require('fs');
+const path = require('path');
+const root = path.resolve(__dirname, '..');
+const manifest = fs.readFileSync(path.join(root, 'app/src/main/AndroidManifest.xml'), 'utf8');
+const provider = fs.readFileSync(path.join(root, 'app/src/main/res/xml/jm_estoque_widget_info.xml'), 'utf8');
+if (!manifest.includes('android:name="com.example.JMEstoqueWidgetProvider"')) throw new Error('receiver deve usar nome explícito');
+if (!provider.includes('android:description="@string/widget_description"')) throw new Error('widget sem description');
+if (!provider.includes('android:previewImage="@drawable/widget_background"')) throw new Error('widget sem previewImage');
+if (!provider.includes('android:targetCellWidth="4"') || !provider.includes('android:targetCellHeight="2"')) throw new Error('widget sem dimensões de células');
+console.log('widget provider contract: OK');

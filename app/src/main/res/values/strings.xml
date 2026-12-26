@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">JM Estoque</string>
+    <string name="widget_name">JM Estoque - Lançamento rápido</string>
+    <string name="widget_description">Atalhos rápidos para lançamentos de Gás, Água e Farmácia.</string>
 </resources>

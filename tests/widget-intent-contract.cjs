@@ -1,0 +1,11 @@
+'use strict';
+const fs = require('fs');
+const assert = require('node:assert/strict');
+const source = fs.readFileSync('app/src/main/java/com/example/MainActivity.kt', 'utf8');
+assert.match(source, /onNewIntent\s*\(/);
+assert.match(source, /ACTION_OPEN_LANCAMENTO/);
+assert.match(source, /jm:widget-launch/);
+assert.match(source, /EXTRA_PRODUCT/);
+assert.match(source, /PRODUCT_GAS/);
+assert.match(source, /onPageFinished/);
+console.log('widget intent contract: OK');

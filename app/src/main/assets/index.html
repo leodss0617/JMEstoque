@@ -176,11 +176,20 @@
   .hour-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:clamp(12px, 3vw, 13px);color:var(--text)}
   .hour-row b{color:var(--red)!important}
   .calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-  .calc-grid button{border:0;border-radius:14px;padding:18px 0;font-size:clamp(18px, 5vw, 20px);font-weight:700;background:var(--card);color:var(--text)!important;box-shadow:var(--shadow)}
+  .calc-grid button{border:0;border-radius:14px;padding:16px 0;font-size:clamp(18px,5vw,20px);font-weight:800;background:var(--card);color:var(--text)!important;box-shadow:var(--shadow);touch-action:manipulation}
+  .calc-grid button:active{transform:scale(.97)}
   .calc-grid .op{background:#FFEBEE;color:var(--red)!important}
   .calc-grid .fn{background:var(--kpi);color:#374151!important}
   .calc-grid .eq{background:var(--red);color:#fff!important;grid-row:span 2}
   .calc-grid .zero{grid-column:span 2}
+  .calc-tools{display:flex;gap:8px;margin-top:10px}
+  .calc-tools .btn{flex:1;margin:0}
+  .calc-status{min-height:18px;margin:5px 0 0;color:var(--muted);font-size:12px;text-align:right}
+  .calc-history{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+  .calc-history h3{margin:0 0 8px;font-size:15px}
+  .calc-history-list{display:grid;gap:6px;max-height:220px;overflow:auto}
+  .calc-history-item{display:flex;justify-content:space-between;gap:12px;text-align:left;border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--card);color:var(--text);font-weight:700}
+  .calc-history-item b{color:var(--red);white-space:nowrap}
   .modal-bg{position:fixed;inset:0;background:rgba(15,17,21,.55);z-index:100;display:flex;align-items:center;justify-content:center;padding:max(20px, var(--safe-top)) 20px max(20px, var(--safe-bottom));opacity:0;pointer-events:none;transition:opacity .2s;backdrop-filter:blur(4px)}
   .modal-bg.show{opacity:1;pointer-events:auto}
   .modal{background:var(--card);border-radius:18px;padding:22px 20px 16px;max-width:340px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.28);text-align:center;border:1px solid var(--line);color:var(--text)}
@@ -1510,7 +1519,7 @@ body.dark .report-card{
 
 /* Botoes inferiores */
 body.dark .report-actions button,
-body.dark #btnWhatsapp,
+body.dark #btnCompartilhar,
 body.dark #btnBaixarImagem{
   box-shadow:none !important;
 }
@@ -1888,44 +1897,7 @@ body.dark .jm-date-chip{
   margin-top:4px;
 }
 .jm-v84-op .muted{color:var(--muted)}
-</style>
-<style id="jm-v92-cloud-style">
-.jm92-card{border:1px solid var(--line);border-left:4px solid #22c55e}
-.jm92-status{padding:11px 13px;margin:8px 0 12px;border-radius:12px;border:1px solid var(--line);background:var(--sec);font-size:13px;line-height:1.45}
-.jm92-ok{border-color:#166534;background:rgba(22,101,52,.12)}
-.jm92-warn{border-color:#b45309;background:rgba(180,83,9,.12)}
-.jm92-err{border-color:#b91c1c;background:rgba(185,28,28,.12)}
-.jm92-note{color:var(--muted);font-size:12px;line-height:1.5}
-.jm92-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.jm92-order{border:1px solid var(--line);border-radius:15px;background:var(--sec);padding:13px;margin:10px 0}
-.jm92-order.collecting{border-left:4px solid #f59e0b}
-.jm92-order.awaiting_delivery{border-left:4px solid #ef4444}
-.jm92-order.delivered{border-left:4px solid #22c55e}
-.jm92-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.jm92-title{font-weight:900;font-size:17px;line-height:1.3}
-.jm92-pill{display:inline-flex;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:900}
-.jm92-pill.collecting{background:#78350f;color:#fef3c7}
-.jm92-pill.awaiting_delivery{background:#7f1d1d;color:#fee2e2}
-.jm92-pill.delivered{background:#14532d;color:#dcfce7}
-.jm92-info{margin-top:9px;display:grid;gap:5px;font-size:13px}
-.jm92-missing{margin-top:9px;padding:9px 10px;border-radius:10px;background:rgba(245,158,11,.12);color:#fbbf24;font-size:12px;font-weight:800}
-.jm92-lock{margin-top:9px;padding:10px;border-radius:10px;background:rgba(239,68,68,.10);color:#fca5a5;font-size:12px;font-weight:900}
-.jm92-done{margin-top:9px;padding:10px;border-radius:10px;background:rgba(34,197,94,.12);color:#86efac;font-size:12px;font-weight:900}
-.jm92-raw{margin-top:9px;padding:9px 10px;border-radius:10px;background:rgba(15,23,42,.45);color:var(--muted);font-size:12px;line-height:1.45}
-.jm92-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.jm92-actions button{border:0;border-radius:11px;padding:11px 8px;font-weight:900;color:white}
-.jm92-go{background:#16a34a}
-.jm92-cancel{background:#991b1b}
-.jm92-badge{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:999px;padding:0 8px;background:#ef4444;color:#fff;font-size:12px;font-weight:900}
-</style>
-<style id="jm-v93-style">
-.jm93-card{border:1px solid var(--line);border-left:4px solid #22c55e}
-.jm93-status{padding:11px 13px;margin:10px 0;border-radius:12px;border:1px solid var(--line);background:var(--sec);font-size:13px;line-height:1.5}
-.jm93-ok{border-color:#166534;background:rgba(22,101,52,.13)}
-.jm93-warn{border-color:#b45309;background:rgba(180,83,9,.12)}
-.jm93-note{color:var(--muted);font-size:12px;line-height:1.55}
-</style>
-<style>.config-group > h2{margin-bottom:16px}.config-group > .card{box-shadow:none;border:1px solid var(--line);margin:12px 0}.config-group h3{color:var(--text)}</style>
+</style><style>.config-group > h2{margin-bottom:16px}.config-group > .card{box-shadow:none;border:1px solid var(--line);margin:12px 0}.config-group h3{color:var(--text)}</style>
 </head>
 <body class="dark">
 <header class="app-header">
@@ -1936,7 +1908,7 @@ body.dark .jm-date-chip{
     <div class="header-text">
       <h1>DROGARIA JM</h1>
       <p>Controle de estoque · Gás & Água</p>
-      <span class="ver-pill" id="verApp">v9.4.5</span>
+      <span class="ver-pill" id="verApp">v9.4.6</span>
     </div>
   </div>
 </header>
@@ -2024,7 +1996,7 @@ body.dark .jm-date-chip{
       <input type="color" id="iCorFundo" value="#FAFAFA" style="width:100%;height:48px;padding:4px;border:1px solid #ddd;border-radius:8px"/>
     </div>
     <button class="btn" onclick="salvarPreferenciasRelatorio('cores')" style="margin-top:14px">Salvar cores</button>
-    <p class="note" style="margin-top:8px">Essas cores entram na imagem enviada no WhatsApp.</p>
+    <p class="note" style="margin-top:8px">Essas cores entram na imagem compartilhada.</p>
   </div>
   </div>
   <div class="card config-group" id="configLancamentos"><h2>✍️ Lançamentos</h2>
@@ -2059,11 +2031,7 @@ body.dark .jm-date-chip{
     </div>
     <div id="alertaEstoque" style="margin-top:10px"></div>
   </div>
-  </div>
-  <div class="card config-group" id="configWhatsApp"><h2>💬 WhatsApp e entregas</h2>
-
-  </div>
-  <div class="card config-group" id="configDados"><h2>☁️ Dados e sincronização</h2>
+  </div><div class="card config-group" id="configDados"><h2>☁️ Dados e sincronização</h2>
   <div class="card">
     <h3>Backup e nuvem</h3>
     <p class="note">Neste celular os dados já salvam sozinhos. Para usar em outro celular, baixe o backup e restaure lá — ou use o código da nuvem.</p>
@@ -2093,7 +2061,7 @@ body.dark .jm-date-chip{
   </div>
   <div class="card config-group" id="configSobre"><h2>ℹ️ Sobre</h2>
   <div class="card">
-    <h3>JM Estoque v9.4.5</h3>
+    <h3>JM Estoque v9.4.6</h3>
     <p>Drogaria JM — Controle de estoque Gás e Água.</p>
     <p class="note">Sem preços. Feito para uso no celular.</p>
     <button class="btn" id="btnInstalar" onclick="instalarApp()">📲 Instalar no celular</button>
@@ -2180,16 +2148,7 @@ body.dark .jm-date-chip{
       <button type="button" class="help-btn lan-help" onclick="helpGeral('Lançar','Escolha produto, tipo e quantidade. As movimentações e relatórios de Gás e Água são separados e atualizam o estoque na hora.')">?</button>
     </div>
 
-    <button id="mostrarChatCompacto" class="btn gray" type="button" onclick="jmConfirmarMostrarChat()" hidden>💬 Mostrar chat</button>
-    <div id="chatLancamentos" class="form-sec lan-sec" style="background:linear-gradient(135deg,rgba(225,29,72,.08),rgba(37,99,235,.08));border-radius:16px;margin:12px 16px;padding:14px">
-      <h3 style="margin-top:0">💬 Frase rápida (tipo WhatsApp)</h3>
-      <p class="note" style="margin:0 0 8px">Cole ou digite como no Zap. Ex.: <b>1 gás na casa da Júlia pix</b> · <b>Bill pegou 10 gás emprestado</b></p>
-      <textarea id="fFraseZap" rows="2" placeholder="Ex.: 2 águas para Maria débito" style="width:100%;border-radius:12px;padding:12px;font-size:15px;resize:vertical"></textarea>
-      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
-        <button type="button" class="btn" style="flex:1;margin:0" onclick="interpretarFraseZap(false)">Entender e preencher</button>
-        <button type="button" class="btn blue" style="flex:1;margin:0" onclick="interpretarFraseZap(true)">Registrar agora</button>
-      </div>
-      <div id="fraseZapPreview" class="note" style="margin-top:10px"></div>
+    <button id="mostrarChatCompacto" class="btn gray" type="button" onclick="jmConfirmarMostrarChat()" hidden>💬 Mostrar chat</button><div id="fraseZapPreview" class="note" style="margin-top:10px"></div>
     </div>
 
     <div class="lan-grid">
@@ -2354,7 +2313,7 @@ body.dark .jm-date-chip{
     <button class="btn" onclick="gerarRelPendentes()">📤 Relatório de todos</button>
     <div id="pendImgPreview" style="margin-top:12px;display:none">
       <img id="pendImgOut" style="width:100%;border-radius:12px;border:1px solid #ddd"/>
-      <button class="btn blue" onclick="compartilharPend()">Enviar no WhatsApp</button>
+      <button class="btn blue" onclick="compartilharPend()">Compartilhar</button>
     </div>
   </div>
 </section>
@@ -2363,12 +2322,13 @@ body.dark .jm-date-chip{
   <div class="card" style="border-top:4px solid var(--red)">
     <h2 style="margin-top:0">🧮 Calculadora</h2>
     <div class="calc-wrap">
-      <div class="calc-display">
+      <div class="calc-display" aria-live="polite">
         <div class="calc-expr" id="calcExpr"></div>
         <div class="calc-val" id="calcVal">0</div>
+        <div class="calc-status" id="calcStatus"></div>
       </div>
       <div class="calc-grid">
-        <button class="fn" onclick="calcClear()">C</button>
+        <button class="fn" aria-label="Apagar toda a operação" onclick="calcClear()">AC</button>
         <button class="fn" onclick="calcBack()">⌫</button>
         <button class="fn" onclick="calcPct()">%</button>
         <button class="op" onclick="calcOp('/')">÷</button>
@@ -2385,11 +2345,13 @@ body.dark .jm-date-chip{
         <button onclick="calcNum('3')">3</button>
         <button class="op" onclick="calcOp('+')">+</button>
         <button class="zero" onclick="calcNum('0')">0</button>
-        <button onclick="calcNum('.')">.</button>
+        <button aria-label="Vírgula decimal" onclick="calcNum(',')">,</button>
         <button class="eq" onclick="calcEq()">=</button>
       </div>
+      <div class="calc-tools"><button type="button" class="btn blue" onclick="calcCopyResult()">📋 Copiar resultado</button><button type="button" class="btn gray" onclick="calcClear()">Nova operação</button></div>
+      <div class="calc-history"><h3>Histórico de cálculos</h3><div id="calcHistoryList" class="calc-history-list"></div></div>
     </div>
-    <p class="note" style="text-align:center;margin-top:12px">Para contas rápidas de troco, quantidades, etc.</p>
+    <p class="note" style="text-align:center;margin-top:12px">Somas contínuas, troco, quantidades e valores em reais. A calculadora não cria lançamentos.</p>
   </div>
 </section>
 
@@ -3208,7 +3170,7 @@ function renderDash(){
       </div>
     </div>
 
-    <!-- TÓPICO 5: RELATÓRIO EXECUTIVO OFICIAL (IMAGEM WHATSAPP) -->
+    <!-- TÓPICO 5: RELATÓRIO EXECUTIVO OFICIAL (IMAGEM COMPARTILHADA) -->
     <div class="topic-card" style="border-top:5px solid #4F46E5">
       <div class="topic-header">
         <div class="topic-header-title" style="color:#4F46E5">
@@ -3227,7 +3189,7 @@ function renderDash(){
       <div id="relImgWrap" style="display:none;margin-top:16px">
         <img id="relImgOut" style="width:100%;border-radius:14px;border:1.5px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,0.12)"/>
         <div style="display:flex;gap:10px;margin-top:12px">
-          <button type="button" class="btn blue" style="flex:1" onclick="compartilharRelatorioImg()">💬 Enviar no WhatsApp</button>
+          <button type="button" class="btn blue" style="flex:1" onclick="compartilharRelatorioImg()">💬 Compartilhar</button>
           <button type="button" class="btn gray" style="flex:1" onclick="baixarRelatorioImg()">💾 Baixar Imagem</button>
         </div>
       </div>
@@ -3728,7 +3690,7 @@ async function delLan(idx){
   renderLista();
 }
 
-function interpretarFraseZap(autoSalvar){
+function interpretarLancamentoRapido(autoSalvar){
   const txt = (document.getElementById('fFraseZap')?.value || '').trim();
   const prev = document.getElementById('fraseZapPreview');
   if(!txt){
@@ -3801,43 +3763,6 @@ function interpretarFraseZap(autoSalvar){
   } else {
     toast('Campos preenchidos! Revise e clique em Salvar.', 'ok');
   }
-}
-
-// Calculadora
-let calcCur = '0', calcPrev = '', calcOper = null;
-function calcNum(n){
-  if(calcCur === '0' && n !== '.') calcCur = n;
-  else if(n === '.' && calcCur.includes('.')) return;
-  else calcCur += n;
-  updateCalcUI();
-}
-function calcOp(op){
-  calcOper = op;
-  calcPrev = calcCur;
-  calcCur = '0';
-  updateCalcUI();
-}
-function calcEq(){
-  if(!calcOper || !calcPrev) return;
-  const a = parseFloat(calcPrev), b = parseFloat(calcCur);
-  let res = 0;
-  if(calcOper === '+') res = a + b;
-  else if(calcOper === '-') res = a - b;
-  else if(calcOper === '*') res = a * b;
-  else if(calcOper === '/') res = b !== 0 ? a / b : 0;
-  calcCur = String(parseFloat(res.toFixed(4)));
-  calcOper = null;
-  calcPrev = '';
-  updateCalcUI();
-}
-function calcClear(){ calcCur = '0'; calcPrev = ''; calcOper = null; updateCalcUI(); }
-function calcBack(){ calcCur = calcCur.length > 1 ? calcCur.slice(0,-1) : '0'; updateCalcUI(); }
-function calcPct(){ calcCur = String(parseFloat(calcCur)/100); updateCalcUI(); }
-function updateCalcUI(){
-  const cv = document.getElementById('calcVal');
-  const ce = document.getElementById('calcExpr');
-  if(cv) cv.textContent = calcCur;
-  if(ce) ce.textContent = calcPrev ? `${calcPrev} ${calcOper||''}` : '';
 }
 
 // Pendentes
@@ -6044,7 +5969,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if(window.__jmV71Loaded) return;
   window.__jmV71Loaded=true;
 
-  const oldInterpretarFraseZap=window.interpretarFraseZap;
+  const oldInterpretarLancamentoRapido=window.interpretarLancamentoRapido;
   const oldUpdateClienteUI=window.updateClienteUI;
   const oldRenderPendentes=window.renderPendentes;
 
@@ -6161,7 +6086,7 @@ document.addEventListener('DOMContentLoaded', () => {
    * - nome completo;
    * - dívida apenas quando a frase disser explicitamente.
    */
-  window.interpretarFraseZap=function(autoSalvar){
+  window.interpretarLancamentoRapido=function(autoSalvar){
     const txt=(document.getElementById('fFraseZap')?.value||'').trim();
     if(!txt){
       toast('Digite ou cole a mensagem primeiro','err');
@@ -6169,7 +6094,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Preenche produto, tipo, quantidade e pagamento com a lógica existente.
-    oldInterpretarFraseZap(false);
+    oldInterpretarLancamentoRapido(false);
 
     try{
       const tipo=document.getElementById('fTipo')?.value||'Entrega';
@@ -7143,7 +7068,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return novos.length;
   }
 
-  window.interpretarFraseZap=function(autoSalvar){
+  window.interpretarLancamentoRapido=function(autoSalvar){
     const ta=document.getElementById('fFraseZap');
     const txt=(ta?.value||'').trim();
 
@@ -7199,7 +7124,7 @@ document.addEventListener('DOMContentLoaded', () => {
     toast(`${total} lançamento(s) registrado(s) para ${items[0].cliente}!`,'ok');
   };
 
-  window.jmAjudaChat=function(){
+  window.jmAjudaLancamento=function(){
     helpGeral(
       'Chat de lançamentos',
       `Você pode escrever uma ou várias linhas.
@@ -7254,7 +7179,7 @@ data | quantidade | produto | ação | cliente`,
       help.className='jm-chat-help';
       help.textContent='?';
       help.setAttribute('aria-label','Ajuda do chat');
-      help.onclick=jmAjudaChat;
+      help.onclick=jmAjudaLancamento;
 
       head.appendChild(title);
       head.appendChild(help);
@@ -7928,7 +7853,7 @@ data | quantidade | produto | ação | cliente`,
     return novos.length;
   }
 
-  window.interpretarFraseZap=async function(autoSalvar){
+  window.interpretarLancamentoRapido=async function(autoSalvar){
     const ta=document.getElementById('fFraseZap');
     const txt=(ta?.value||'').trim();
 
@@ -8024,7 +7949,7 @@ data | quantidade | produto | ação | cliente`,
   /*
    * Ajuda atualizada.
    */
-  window.jmAjudaChat=function(){
+  window.jmAjudaLancamento=function(){
     helpGeral(
       'Chat de lançamentos',
       `Escreva do jeito mais natural possível.
@@ -8589,7 +8514,7 @@ Só cria dívida se você disser claramente:
     return novos.length;
   }
 
-  window.interpretarFraseZap=async function(autoSalvar){
+  window.interpretarLancamentoRapido=async function(autoSalvar){
     const ta=document.getElementById('fFraseZap');
     const txt=(ta?.value||'').trim();
 
@@ -8676,7 +8601,7 @@ Só cria dívida se você disser claramente:
     toast(`${total} movimento(s) registrado(s) para ${cliente}.`,'ok');
   };
 
-  window.jmAjudaChat=function(){
+  window.jmAjudaLancamento=function(){
     helpGeral(
       'Chat de lançamentos',
       `Escreva como você fala normalmente.
@@ -12468,7 +12393,7 @@ A dívida só é criada quando você disser claramente:
    * - produto pode ser inferido pela pendência;
    * - variações de "entregar o que estava separado".
    */
-  window.interpretarFraseZap=async function(autoSalvar, deliveryId){
+  window.interpretarLancamentoRapido=async function(autoSalvar, deliveryId){
     const input=document.getElementById('fFraseZap');
     const prev=document.getElementById('fraseZapPreview');
 
@@ -12613,518 +12538,12 @@ A dívida só é criada quando você disser claramente:
 
 })();
 </script>
-<script id="jm-v92-whatsapp-cloud">
-(function(){
-  if(window.__jmV92CloudLoaded)return;
-  window.__jmV92CloudLoaded=true;
-
-  const API='https://bnycpdjgpicvqvxwouil.supabase.co/functions/v1/jm-whatsapp-gateway';
-  const KEY='ITyHiTGc7tykzwOrV6ZjDFx4irNMfQi8';
-
-  let lastJson='';
-  let busy=false;
-  let lastTick=0;
-  let refreshing=false;
-
-  function esc(v){
-    return String(v??'').replace(/[&<>"']/g,m=>({
-      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-    }[m]));
-  }
-
-  async function api(mode,method='GET',body=null){
-    let url=API;
-    if(method==='GET'&&mode)url+='?mode='+encodeURIComponent(mode);
-
-    const opt={
-      method,
-      headers:{'Content-Type':'application/json','x-jm-key':KEY}
-    };
-
-    if(body!==null)opt.body=JSON.stringify(body);
-
-    const r=await fetch(url,opt);
-    const txt=await r.text();
-
-    let data={};
-    try{data=txt?JSON.parse(txt):{};}
-    catch(e){throw new Error('Resposta inválida do servidor');}
-
-    if(!r.ok)throw new Error(data.error||('HTTP '+r.status));
-    return data;
-  }
-
-  function ensure(){
-    const cfg=document.getElementById('configWhatsApp');
-
-    if(cfg&&!document.getElementById('jm92Config')){
-      const c=document.createElement('div');
-      c.id='jm92Config';
-      c.className='card jm92-card';
-
-      c.innerHTML=`
-        <h2>📲 WhatsApp — pedidos e entregas</h2>
-
-        <div id="jm92Status" class="jm92-status">
-          Verificando...
-        </div>
-
-        <p class="jm92-note">
-          <b>Importante:</b> receber um pedido NÃO mexe no estoque.
-          Primeiro ele fica aguardando entrega. O estoque só é atualizado
-          depois que o entregador confirmar que realmente entregou.
-        </p>
-
-        <label>NÚMERO AUTORIZADO A MANDAR OS PEDIDOS</label>
-        <input id="jm92Sender" inputmode="tel"
-          placeholder="Ex.: 5586999999999">
-
-        <div class="jm92-grid">
-          <div>
-            <label>PERGUNTAR INFORMAÇÃO FALTANDO</label>
-            <select id="jm92Ask">
-              <option value="30">30 segundos</option>
-              <option value="45" selected>45 segundos</option>
-              <option value="60">1 minuto</option>
-              <option value="90">1 min 30 s</option>
-            </select>
-          </div>
-
-          <div>
-            <label>LEMBRAR ENTREGA PENDENTE</label>
-            <select id="jm92Reminder">
-              <option value="5">5 minutos</option>
-              <option value="10" selected>10 minutos</option>
-              <option value="15">15 minutos</option>
-              <option value="30">30 minutos</option>
-            </select>
-          </div>
-        </div>
-
-        <label>JUNTAR MENSAGENS DO MESMO PEDIDO POR</label>
-        <select id="jm92Window">
-          <option value="180">3 minutos</option>
-          <option value="300" selected>5 minutos</option>
-          <option value="600">10 minutos</option>
-        </select>
-
-        <button class="btn blue" onclick="jm92Save()">💾 Salvar</button>
-        <button class="btn gray" onclick="jm92Config()">🔄 Testar conexão</button>
-
-        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
-          <h3 style="margin-top:0">🧪 Teste antes do WhatsApp real</h3>
-
-          <textarea id="jm92Test" rows="3"
-            placeholder="Ex.: 1 gás"></textarea>
-
-          <button class="btn" onclick="jm92Test()">Enviar mensagem de teste</button>
-        </div>
-
-        <p class="jm92-note">
-          Exemplo de pedido em várias mensagens:
-          <b>1 gás</b> → <b>na kasa</b> → <b>Luciana</b> →
-          <b>pagamento no Pix</b> → <b>Rua ...</b>.
-        </p>
-      `;
-
-      const about=[...cfg.querySelectorAll('.card')]
-        .find(x=>(x.querySelector('h2')?.textContent||'').trim()==='Sobre');
-
-      if(about)cfg.insertBefore(c,about);
-      else cfg.appendChild(c);
-    }
-
-    const lan=document.querySelector('#lan .lan-card');
-
-    if(lan&&!document.getElementById('jm92QueueCard')){
-      const c=document.createElement('div');
-      c.id='jm92QueueCard';
-      c.className='form-sec lan-sec jm92-card';
-      c.style.cssText='margin:12px 16px;padding:14px';
-
-      c.innerHTML=`
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-          <h3 style="margin:0">🚚 Entregas do WhatsApp</h3>
-          <span id="jm92Badge" class="jm92-badge">0</span>
-        </div>
-
-        <p class="jm92-note" style="margin:7px 0 8px">
-          Vermelho = ainda não entregue. Verde = entregador confirmou.
-        </p>
-
-        <div id="jm92Queue"></div>
-
-        <button class="btn gray" onclick="jm92Refresh(true)">
-          🔄 Atualizar
-        </button>
-      `;
-
-      const first=lan.querySelector('.form-sec');
-      if(first)first.insertAdjacentElement('afterend',c);
-      else lan.appendChild(c);
-    }
-  }
-
-  function status(s){
-    if(s==='collecting')return'INCOMPLETO';
-    if(s==='awaiting_delivery')return'AGUARDANDO ENTREGA';
-    if(s==='delivered')return'ENTREGUE';
-    return s||'';
-  }
-
-  function raw(d){
-    const a=Array.isArray(d.raw_messages)?d.raw_messages:[];
-    return a.map((x,i)=>`${i+1}. ${x.body||''}`).join('\n');
-  }
-
-  function phrase(d){
-    const p=[];
-    if(d.quantity)p.push(String(d.quantity));
-    p.push(d.subtype||d.product||'');
-    p.push('entrega');
-    if(d.customer_name)p.push('para '+d.customer_name);
-    if(d.payment)p.push(d.payment);
-    return p.filter(Boolean).join(' ');
-  }
-
-  function render(list){
-    const box=document.getElementById('jm92Queue');
-    const badge=document.getElementById('jm92Badge');
-    if(!box)return;
-
-    const pend=list.filter(x=>x.status!=='delivered').length;
-    if(badge)badge.textContent=String(pend);
-
-    if(!list.length){
-      box.innerHTML='<div class="jm92-status jm92-ok">✅ Nenhuma entrega aguardando.</div>';
-      return;
-    }
-
-    box.innerHTML=list.map(d=>{
-      const miss=Array.isArray(d.missing_fields)?d.missing_fields:[];
-      let block='';
-
-      if(d.status==='awaiting_delivery'){
-        block=`
-          <div class="jm92-lock">
-            🔒 NÃO LANÇADO NO ESTOQUE.<br>
-            Continua pendente até o entregador confirmar a entrega.
-          </div>`;
-      }
-
-      if(d.status==='delivered'){
-        block=`
-          <div class="jm92-done">
-            ✅ O entregador confirmou. Agora o sistema está autorizado a lançar.
-          </div>`;
-      }
-
-      return `
-        <div class="jm92-order ${esc(d.status)}">
-          <div class="jm92-head">
-            <div class="jm92-title">
-              ${esc(d.customer_name||'Cliente não identificado')}
-            </div>
-
-            <span class="jm92-pill ${esc(d.status)}">
-              ${esc(status(d.status))}
-            </span>
-          </div>
-
-          <div class="jm92-info">
-            <div>📦 <b>${esc(d.quantity||'?')}x ${esc(d.subtype||d.product||'produto')}</b></div>
-            <div>📍 ${esc(d.address||'endereço não informado')}</div>
-            <div>💳 ${esc(d.payment||'pagamento não informado')}</div>
-            <div>🔔 Lembretes: ${esc(d.reminder_count||0)}</div>
-          </div>
-
-          ${miss.length?`
-            <div class="jm92-missing">
-              ⚠️ Falta: ${esc(miss.join(', '))}
-            </div>`:''}
-
-          ${block}
-
-          <div class="jm92-raw">
-            <b>Mensagens recebidas:</b><br>
-            ${esc(raw(d)).replace(/\n/g,'<br>')}
-          </div>
-
-          <div class="jm92-actions">
-            <button class="jm92-go"
-              ${d.status==='delivered'?'':'disabled style="opacity:.35"'}
-              onclick="jm92Launch('${encodeURIComponent(String(d.id))}')">
-              ✅ Lançar entregue
-            </button>
-
-            <button class="jm92-cancel"
-              onclick="jm92Cancel('${encodeURIComponent(String(d.id))}')">
-              🗑 Cancelar
-            </button>
-          </div>
-        </div>`;
-    }).join('');
-  }
-
-  async function getQueue(){
-    const d=await api('queue');
-    return Array.isArray(d.drafts)?d.drafts:[];
-  }
-
-  async function launch(d){
-    if(busy||!d||d.status!=='delivered')return false;
-    busy=true;
-
-    try{
-      const f=document.getElementById('fFraseZap');
-      if(!f)throw new Error('Chat de lançamentos não encontrado');
-
-      f.value=phrase(d);
-
-      await interpretarFraseZap(true, String(d.id));
-      if(!loadLan().some(x=>x.id==='remote_delivery_'+d.id+'_0')) throw new Error('Lançamento não confirmado');
-
-      const after=(f.value||'').trim();
-      const preview=(document.getElementById('fraseZapPreview')?.textContent||'').toLowerCase();
-
-      const fail=
-        preview.includes('não consegui')||
-        preview.includes('nao consegui')||
-        preview.includes('faltam informações')||
-        preview.includes('faltam informacoes');
-
-      if(fail){
-        throw new Error('O chat pediu revisão. Nada foi baixado da fila.');
-      }
-
-      if(after && !preview.includes('registrado') && !preview.includes('salvo')){
-        throw new Error('Não consegui confirmar o lançamento.');
-      }
-
-      await api('', 'POST', {
-        action:'mark_registered',
-        id:d.id
-      });
-
-      toast(`✅ Entrega de ${d.customer_name||'cliente'} lançada.`, 'ok');
-      return true;
-    } finally {
-      busy=false;
-    }
-  }
-
-  async function autoLaunch(list){
-    // REGRA PRINCIPAL: SOMENTE "delivered".
-    const done=list.filter(x=>x.status==='delivered');
-
-    for(const d of done){
-      try{
-        await launch(d);
-      }catch(e){
-        console.warn('JM v9.3:',e);
-      }
-    }
-  }
-
-  window.jm92Refresh=async function(force){
-    if(refreshing)return; refreshing=true;
-    ensure();
-
-    try{
-      const list=await getQueue();
-      const j=JSON.stringify(list);
-
-      if(force||j!==lastJson){
-        lastJson=j;
-        render(list);
-      }
-
-      await autoLaunch(list);
-    }catch(e){
-      const box=document.getElementById('jm92Queue');
-      if(box){
-        box.innerHTML=`<div class="jm92-status jm92-err">❌ ${esc(e.message)}</div>`;
-      }
-    } finally { refreshing=false; }
-  };
-
-  window.jm92Config=async function(){
-    ensure();
-    const st=document.getElementById('jm92Status');
-
-    try{
-      const c=await api('config');
-
-      const s=document.getElementById('jm92Sender');
-      if(s&&document.activeElement!==s)s.value=c.authorized_sender||'';
-
-      const a=document.getElementById('jm92Ask');
-      if(a)a.value=String(c.ask_after_seconds||45);
-
-      const r=document.getElementById('jm92Reminder');
-      if(r)r.value=String(c.delivery_reminder_minutes||10);
-
-      const w=document.getElementById('jm92Window');
-      if(w)w.value=String(c.draft_window_seconds||300);
-
-      if(st){
-        if(c.meta_configured){
-          st.className='jm92-status jm92-ok';
-          st.innerHTML='✅ Nuvem e WhatsApp oficial conectados.';
-        }else{
-          st.className='jm92-status jm92-warn';
-          st.innerHTML=
-            '🟡 A nuvem e a lógica já estão funcionando. '+
-            'Falta conectar o WhatsApp oficial para receber e responder mensagens reais.';
-        }
-      }
-    }catch(e){
-      if(st){
-        st.className='jm92-status jm92-err';
-        st.textContent='❌ '+e.message;
-      }
-    }
-  };
-
-  window.jm92Save=async function(){
-    const sender=(document.getElementById('jm92Sender')?.value||'').replace(/\D/g,'');
-
-    if(sender.length<10){
-      toast('Informe o número autorizado com DDD.','err');
-      return;
-    }
-
-    try{
-      await api('', 'POST', {
-        action:'set_config',
-        authorized_sender:sender,
-        ask_after_seconds:Number(document.getElementById('jm92Ask')?.value||45),
-        delivery_reminder_minutes:Number(document.getElementById('jm92Reminder')?.value||10),
-        draft_window_seconds:Number(document.getElementById('jm92Window')?.value||300)
-      });
-
-      toast('Configuração salva.','ok');
-      await jm92Config();
-    }catch(e){
-      toast('Erro: '+e.message,'err');
-    }
-  };
-
-  window.jm92Test=async function(){
-    const sender=(document.getElementById('jm92Sender')?.value||'').replace(/\D/g,'');
-    const text=(document.getElementById('jm92Test')?.value||'').trim();
-
-    if(sender.length<10){
-      toast('Salve primeiro o número autorizado.','err');
-      return;
-    }
-
-    if(!text){
-      toast('Digite a mensagem.','err');
-      return;
-    }
-
-    try{
-      const r=await api('', 'POST', {
-        action:'test_message',
-        sender,
-        text
-      });
-
-      document.getElementById('jm92Test').value='';
-
-      if(r.ambiguous){
-        toast('Existem várias entregas. Informe o cliente.','err');
-      }else if(r.delivered){
-        toast('✅ Entrega confirmada. Agora pode lançar.','ok');
-      }else{
-        toast('Mensagem adicionada ao pedido.','ok');
-      }
-
-      await jm92Refresh(true);
-    }catch(e){
-      toast('Erro: '+e.message,'err');
-    }
-  };
-
-  window.jm92Launch=async function(enc){
-    const id=decodeURIComponent(enc||'');
-
-    try{
-      const list=await getQueue();
-      const d=list.find(x=>String(x.id)===String(id));
-
-      if(!d)throw new Error('Pedido não encontrado');
-
-      if(d.status!=='delivered'){
-        toast('Ainda não foi confirmado como entregue. Nada foi lançado.','err');
-        return;
-      }
-
-      await launch(d);
-      await jm92Refresh(true);
-    }catch(e){
-      toast('Erro: '+e.message,'err');
-    }
-  };
-
-  window.jm92Cancel=async function(enc){
-    const id=decodeURIComponent(enc||'');
-
-    const ok=await jmConfirm('Cancelar este pedido?','Cancelar');
-    if(!ok)return;
-
-    try{
-      await api('', 'POST', {action:'cancel',id});
-      toast('Pedido cancelado.','ok');
-      await jm92Refresh(true);
-    }catch(e){
-      toast('Erro: '+e.message,'err');
-    }
-  };
-
-  async function tick(){
-    const now=Date.now();
-    if(now-lastTick<55_000)return;
-    lastTick=now;
-
-    try{
-      // Pergunta endereço/pagamento etc. quando faltar.
-      await api('', 'POST', {action:'missing_check'});
-
-      // Se ainda não foi entregue, envia novo lembrete pelo WhatsApp
-      // no intervalo configurado. O contador é salvo na nuvem.
-      await api('', 'POST', {action:'reminder_check'});
-    }catch(e){}
-  }
-
-  document.addEventListener('visibilitychange',()=>{
-    if(document.visibilityState==='visible'){
-      jm92Config();
-      jm92Refresh(true);
-      tick();
-    }
-  });
-
-  setInterval(()=>{
-    if(document.visibilityState==='visible'){
-      jm92Refresh(false);
-      tick();
-    }
-  },30000);
-
-  setTimeout(()=>{
-    ensure();
-    jm92Config();
-    jm92Refresh(true);
-    tick();
-  },800);
-})();
-</script>
-
 <script src="operacional-ui.js"></script>
 <script src="historico-hoje.js"></script>
-<script src="entregas.js"></script>
 <script src="v945-ui.js"></script>
+<script src="config-v946.js"></script>
+<script src="widget-launch.js"></script>
+<script src="pendentes-edicao.js"></script>
+<script src="calculadora-v947.js"></script>
 </body>
 </html>
